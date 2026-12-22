@@ -70,3 +70,23 @@ X_train, X_test, y_train, y_test = get_split()
 ## Credit
 
 Dataset: Nirob, Bishshash, Siam, Haque, Assaduzzaman. *CAIR-CVD-2025: Cardiovascular Disease Risk Assessment Dataset*. Mendeley Data, V1. DOI 10.17632/d9scg7j8fp.1. Licence CC BY 4.0.
+## Umul - EDA (Exploratory Data Analysis)
+
+**My Work:** I worked on the Exploratory Data Analysis (EDA) part of this project.
+**My File:** notebooks/02_eda.ipynb
+
+### What I Did
+1. Loaded the data and checked its shape and info
+2. Checked missing values
+3. Checked Risk Count - HIGH risk vs LOW risk patients
+4. Created graphs for Age, Cholesterol, Smoking and Diabetes
+5. Used a Heatmap to check which feature is most connected to risk
+
+### Key Findings
+- HIGH risk patients are mostly older in age.
+- HIGH risk patients have higher cholesterol as compared to LOW risk patients.
+- HIGH risk is more common in smokers.
+- HIGH risk is more common in diabetic patients.
+
+### Tools Used
+Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook
