@@ -1,0 +1,7 @@
+Model,Test Accuracy,Test Macro F1,CV Accuracy (5-fold)
+Logistic Regression (baseline),0.6405,0.5149,0.655
+Gradient Boosting,0.6569,0.5605,0.6485
+SVM,0.6405,0.4569,0.6468
+Random Forest,0.6209,0.4802,0.6288
+KNN,0.5882,0.4539,0.5896
+Decision Tree,0.5327,0.4413,0.5643
