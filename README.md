@@ -1,92 +1,70 @@
-# Cardiovascular Disease Risk Level Prediction
+# Cardiovascular Disease (CVD) Risk Prediction
 
-A machine learning project that predicts the heart disease risk level of a patient as **LOW**, **INTERMEDIARY** or **HIGH**.
+A machine learning project that predicts cardiovascular disease risk
+into three classes: **LOW**, **INTERMEDIARY**, and **HIGH**.
 
-> This project is for study only. It is not medical advice.
+## Overview
+
+This project builds and compares two classification models:
+
+- **Baseline Model**: A simple model used as a starting point.
+- **Best Model**: The selected/tuned model with better performance.
+
+The final model is saved as a pipeline, so preprocessing and prediction
+happen together in a single step.
 
 ## Dataset
 
-- **Name:** Cardiovascular Disease Risk Assessment Dataset (CAIR-CVD-2025)
-- **Source:** Mendeley Data, DOI 10.17632/d9scg7j8fp.1 (also on Kaggle)
-- **Authors:** Nirob, Bishshash, Siam, Haque, Assaduzzaman
-- **Data from:** Jamalpur Medical College Hospital, Bangladesh (Jan 2024 to Jan 2025)
-- **Licence:** CC BY 4.0
-- **Size:** 1,529 patients, 22 columns
-- **Answer column (target):** `CVD Risk Level` (HIGH 728, INTERMEDIARY 581, LOW 220)
+- **Features:** 14
+- **Target Classes:** LOW, INTERMEDIARY, HIGH
+- **Test Set:** 306 samples
+    - LOW: 44
+    - INTERMEDIARY: 116
+    - HIGH: 146
 
-The raw file `data/CVD_Dataset.csv` is never edited. All cleaning is done in code.
+The dataset is imbalanced, with far fewer LOW samples than HIGH samples.
+This makes the LOW class the hardest to predict.
 
-## Data cleaning (preprocessing)
+## Project Structure
 
-**Files:**
+```text
+cvd-risk-prediction/
+├── data/                  # Dataset files
+├── model/
+│   ├── baseline.pkl       # Baseline model
+│   └── pipeline.pkl       # Best model pipeline
+├── notebooks/
+│   ├── 04_evaluation.ipynb
+│   ├── confusion_matrix.png
+│   └── model_comparison.png
+├── report/
+│   └── screenshots/       # Step-by-step screenshots
+├── src/
+│   └── preprocess.py      # Data loading and train/test split
+├── requirements.txt
+└── README.mdInstallationbashpip install pandas scikit-learn==1.10.0 matplotlib seaborn joblibNote: The saved models were trained with scikit-learn 1.10.0.
+Using an older version may cause errors while loading pipeline.pkl.Usagepythonimport joblib
+from src.preprocess import get_split
 
-```
-data/CVD_Dataset.csv                          Raw data (not edited)
-src/preprocess.py                             Cleaning code
-notebooks/01_preprocessing.ipynb              Step by step notebook
-report/CVD_Cleaned_Readable.csv               Cleaned data (original units)
-report/CVD_Cleaned_Model_Ready.csv            Cleaned data (0/1 columns, scaled)
-report/screenshots/                           Screenshots of the steps
-requirements.txt                              Python packages
-```
+# Load the best model
+model = joblib.load("model/pipeline.pkl")
 
- Sara Noor (lead) **Steps:**
-
-1. Loaded the data: 1,529 rows and 22 columns.
-2. Checked missing values: 1,022 empty cells, and no repeated rows.
-3. Dropped 7 columns that repeat other columns or are not patient inputs: CVD Risk Score, Blood Pressure (mmHg), Height (m), BMI, Waist-to-Height Ratio, Blood Pressure Category, Estimated LDL.
-4. Kept 14 inputs: 9 number columns and 5 text columns.
-5. Split the data into Train (80%, 1,223 rows) and Test (20%, 306 rows). Each risk level has the same share in both parts (stratify). `random_state = 42`.
-6. Filled empty numbers with the median (learned from Train only, so Test data stays unseen).
-7. Changed the 5 text columns to 0/1 columns (one-hot encoding).
-8. Scaled the number columns (StandardScaler).
-
-**Before and after:**
-
-| | Before | After |
-|---|---|---|
-| Rows | 1,529 | 1,529 (Train 1,223 + Test 306) |
-| Columns | 22 | 14 inputs (20 columns after one-hot encoding) |
-| Empty cells | 1,022 | 0 |
-
-**Use the cleaning code in your own notebook:**
-
-```python
-from src.preprocess import get_preprocessor, get_split
-
+# Load test data
 X_train, X_test, y_train, y_test = get_split()
-```
 
-## How to run
-
-1. Clone the repository (GitHub Desktop: File > Clone repository).
-2. Open the folder in VS Code.
-3. In the Terminal, install the packages:
-   ```
-   python -m pip install -r requirements.txt
-   ```
-4. Open `notebooks/01_preprocessing.ipynb`, select the Python kernel and click **Run All**.
-
-## Credit
-
-Dataset: Nirob, Bishshash, Siam, Haque, Assaduzzaman. *CAIR-CVD-2025: Cardiovascular Disease Risk Assessment Dataset*. Mendeley Data, V1. DOI 10.17632/d9scg7j8fp.1. Licence CC BY 4.0.
-## Umul - EDA (Exploratory Data Analysis)
-
-**My Work:** I worked on the Exploratory Data Analysis (EDA) part of this project.
-**My File:** notebooks/02_eda.ipynb
-
-### What I Did
-1. Loaded the data and checked its shape and info
-2. Checked missing values
-3. Checked Risk Count - HIGH risk vs LOW risk patients
-4. Created graphs for Age, Cholesterol, Smoking and Diabetes
-5. Used a Heatmap to check which feature is most connected to risk
-
-### Key Findings
-- HIGH risk patients are mostly older in age.
-- HIGH risk patients have higher cholesterol as compared to LOW risk patients.
-- HIGH risk is more common in smokers.
-- HIGH risk is more common in diabetic patients.
-
-### Tools Used
-Python, Pandas, Matplotlib, Seaborn, Jupyter Notebook
+# Predict
+predictions = model.predict(X_test)
+print(predictions[:10])ResultsModelAccuracyF1 WeightedF1 MacroBaseline0.64050.61390.5404Best0.66010.64080.5749Per-Class Results (Best Model)ClassPrecisionRecallF1-ScoreSupportLOW0.350.160.2244INTERMEDIARY0.600.720.66116HIGH0.790.770.76146Confusion Matrix
+Confusion Matrix
+Model Comparison
+Model Comparison
+Conclusion
+The Best model outperformed the Baseline model. Accuracy improved from
+0.6405 to 0.6601, and weighted F1-score improved from 0.6139 to 0.6408.
+The model performs best on the HIGH class and reasonably well on
+INTERMEDIARY. The LOW class remains difficult, with recall of only 0.16,
+because most LOW cases are predicted as INTERMEDIARY or HIGH. This is
+likely due to class imbalance.
+Future Work
+Use class weighting or resampling techniques such as SMOTECollect more data for the LOW classTry other algorithms and hyperparameter tuningDeploy the model as a web applicationTechnologies Used
+Python pandas scikit-learn matplotlib seaborn joblib Jupyter Notebook
