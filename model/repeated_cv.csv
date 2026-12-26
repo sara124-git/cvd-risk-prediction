@@ -1,0 +1,4 @@
+Model,Mean Accuracy,Std,Gain vs Baseline (%)
+Baseline (Logistic Regression),0.6479,0.0175,0.0
+Gradient Boosting (default),0.661,0.0194,1.31
+Tuned Gradient Boosting,0.6621,0.022,1.42
